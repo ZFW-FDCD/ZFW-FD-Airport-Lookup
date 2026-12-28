@@ -1,10 +1,10 @@
 # ZFW NASR Navdata Audit
 
-Cycle page: https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/2026-12-24
-Generated navpoint records: 10305
+Cycle page: https://www.faa.gov/air_traffic/flight_info/aeronav/aero_data/NASR_Subscription/2027-01-21
+Generated navpoint records: 10304
 Generated weather stations: 0
-Generated adjacent ARTCC airports: 5026
-Records missing nearest_wx: 10017
+Generated adjacent ARTCC airports: 5027
+Records missing nearest_wx: 10016
 
 ## Sample required checks
 - WSTEX: FOUND, nearest_wx=, name=WSTEX WAYPOINT
