@@ -1,0 +1,36 @@
+name: Update zfwhh worldwide airport names
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays, after the ZFW NASR nav data update.
+    - cron: "55 10 * * 1"
+
+permissions:
+  contents: write
+
+jobs:
+  update-airport-names:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build the airport name list from FAA and OurAirports data
+        run: python scripts/build_zfwhh_world_airports.py
+
+      - name: Commit the updated list
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add zfwhh_world_airports.txt
+          git diff --cached --quiet && echo "No changes to commit" && exit 0
+          git commit -m "Update zfwhh worldwide airport names"
+          git pull --rebase
+          git push
